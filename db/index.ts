@@ -1,6 +1,10 @@
 import { Pool } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import * as schema from "@shared/schema";
+import * as dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config();
 
 // Detect if using Neon (remote) or local PostgreSQL
 const isNeonDatabase = process.env.DATABASE_URL?.includes('neon') || false;
